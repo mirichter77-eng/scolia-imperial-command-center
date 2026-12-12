@@ -1,8 +1,5 @@
-/* =========================================
-   SCOLIA – IMPERIAL COMMAND CENTER
-   Version 0.1
-   ========================================= */
-
+/* SCOLIA – IMPERIAL COMMAND CENTER */
+/* 01 – FARBVARIABLEN */
 :root {
     --imperial-black: #08090b;
     --imperial-panel: #15171b;
@@ -13,26 +10,593 @@
     --imperial-glow: rgba(255, 0, 0, 0.35);
 }
 
-/* =========================================
-   01 – GLOBAL
-   ========================================= */
+/* 02 – GLOBALER HINTERGRUND */
+html,
+body {
+    background-color: #08090b !important;
+    color: #f0f0f0 !important;
+}
+
+/* 03 – DASHBOARD HINTERGRUND */
+[class*="styles_dashboardWrapper__"],
+[class*="styles_dashboardContent__"],
+[class*="styles_sceneContent__"] {
+    background-color: var(--imperial-black) !important;
+}
+
+/* WILLKOMMENSTEXT */
+[class*="styles_welcomeMessageContainer__"] h1,
+[class*="styles_welcomeMessageContainer__"] h1 * {
+    color: var(--imperial-text) !important;
+}
+
+/* 04 – IMPERIALER HEADER */
+header[class*="styles_dashboardLargeTopbar__"],
+header[class*="styles_smallTopbar__"] {
+    background: linear-gradient( 180deg,
+    #191b1f 0%,
+    #08090b 100%) !important;
+
+    border-bottom: 1px solid #c40000 !important;
+    box-shadow: 0 2px 12px rgba(255, 0, 0, 0.25) !important;
+    color: var(--imperial-text) !important;
+}
+
+/* INNERER HEADER */
+header[class*="styles_dashboardLargeTopbar__"] [class*="styles_largeWrapper__"] {
+    background: transparent !important;
+    color: var(--imperial-text) !important;
+}
+
+/* 05 – HEADER PROFILNAME */
+header [class*="styles_nickname__"] {
+    color: var(--imperial-text) !important;
+}
+
+/* 06 – SCHNELLTRAINING */
+#practice-game-open-button,
+#practice-game-open-button svg {
+    color: var(--imperial-neon) !important;
+}
+
+#practice-game-open-button:hover {
+    background-color: rgba(255, 0, 0, 0.12) !important;
+}
+
+#practice-game-open-button svg {
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.5));
+}
+
+/* 07 – CHAT-SYMBOL */
+#openChats,
+#openChats svg {
+    color: var(--imperial-neon) !important;
+}
+
+#openChats:hover {
+    background-color: rgba(255, 0, 0, 0.12) !important;
+}
+
+#openChats svg {
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.5));
+}
+
+/* 08 – IMPERIALE SEITENLEISTE */
+#app-sidebar {
+    background: linear-gradient( 160deg,
+    #191b1f 0%,
+    #08090b 45%,
+    #030303 100%) !important;
+
+    border-right: 1px solid #c40000 !important;
+    box-shadow: 3px 0 12px rgba(255, 0, 0, 0.18) !important;
+}
+
+/* NAVIGATIONSHINTERGRUND */
+#app-sidebar [class*="styles_navigationWrapper__"] {
+    background: transparent !important;
+}
+
+/* KATEGORIEÜBERSCHRIFTEN */
+#app-sidebar [class*="styles_sectionLabel__"] {
+    color: #a0a0a0 !important;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(196, 0, 0, 0.45);
+    padding-bottom: 5px;
+}
+
+/* 09 – AKTIVER MENÜPUNKT */
+#app-sidebar a[aria-current="page"] {
+    background: linear-gradient( 90deg,
+    rgba(196, 0, 0, 0.25),
+    rgba(196, 0, 0, 0.03)) !important;
+
+    color: var(--imperial-neon) !important;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+/* AKTIVE SCHRIFT UND SYMBOL */
+#app-sidebar a[aria-current="page"] [class*="styles_title__"],
+#app-sidebar a[aria-current="page"] i {
+    color: var(--imperial-neon) !important;
+}
+
+/* ROTER LEUCHTBALKEN */
+#app-sidebar [class*="styles_activeLinkBorder__"] {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#app-sidebar a[aria-current="page"] [class*="styles_activeLinkBorder__"] {
+    background: var(--imperial-neon) !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8) !important;
+}
 
 
-/* =========================================
-   02 – SIDEBAR
-   ========================================= */
+/* HOVER-EFFEKT */
+#app-sidebar a[class*="styles_link__"]:hover {
+    background-color: rgba(255, 0, 0, 0.10) !important;
+}
+
+/* 10 – BETA-ABZEICHEN */
+#app-sidebar [class*="styles_sBadge__"][class*="styles_green__"],
+.dashboard [class*="styles_rankedBannerWrapper__"] [class*="styles_sBadge__"][class*="styles_green__"] {
+    background: linear-gradient( 135deg,
+    #ff2020,
+    #8b0000) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #ff3030 !important;
+    box-shadow: 0 0 7px rgba(255, 0, 0, 0.4);
+}
+
+/* 11 – SIDEBAR EINKLAPP-BUTTON */
+#app-sidebar button[aria-controls="app-sidebar"] {
+    background: #08090b !important;
+    border: 1px solid #c40000 !important;
+    color: var(--imperial-neon) !important;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.4) !important;
+}
+
+/* LEUCHTENDER DOPPELPFEIL */
+#app-sidebar button[aria-controls="app-sidebar"] i,
+#app-sidebar button[aria-controls="app-sidebar"] i::before,
+#app-sidebar button[aria-controls="app-sidebar"] i::after {
+    color: var(--imperial-neon) !important;
+    text-shadow: 0 0 5px #ff2020;
+}
+
+/* HOVER-EFFEKT */
+#app-sidebar button[aria-controls="app-sidebar"]:hover {
+    background: #350000 !important;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.7) !important;
+}
+
+/* 12 – IMPERIALES SCOLIA-LOGO */
+[class*="styles_topbarLogo__"] img {
+    filter: hue-rotate(270deg) saturate(2) drop-shadow(0 0 4px rgba(255, 0, 0, 0.35)) !important;
+}
+
+/* 13 – SIDEBAR HOVER FARBKORREKTUR */
+#app-sidebar a[class*="styles_link__"]:hover,
+#app-sidebar a[class*="styles_link__"]:hover [class*="styles_title__"],
+#app-sidebar a[class*="styles_link__"]:hover i {
+    color: var(--imperial-neon) !important;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+}
+
+/* 14 – IMPERIALER RANKED-BUTTON */
+
+button[aria-label="Play ranked"] {
+    background: linear-gradient(180deg, #a60000, #400000) !important;
+    color: #ffffff !important;
+    border: 1px solid #ff2020 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4),
+                inset 0 0 8px rgba(255, 0, 0, 0.2) !important;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* RANKED-BUTTON HOVER */
+
+button[aria-label="Play ranked"]:hover:not(:disabled) {
+    background: linear-gradient(180deg, #e00000, #750000) !important;
+    box-shadow: 0 0 16px rgba(255, 0, 0, 0.7) !important;
+}
+
+/* 15 – IMPERIALE SPIELKACHELN */
+
+.dashboard [data-cy="dashboardTile"] {
+    border: 2px solid #52565c !important;
+    border-radius: 0 !important;
+    clip-path: polygon(
+        12px 0,
+        calc(100% - 12px) 0,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0 calc(100% - 12px),
+        0 12px
+    );
+    background-color: #15171b !important;
+    transition: border-color 0.25s ease;
+}
+
+/* INNERER KACHELRAHMEN */
+
+.dashboard [data-cy="dashboardTile"] [class*="styles_outerContainer__"] {
+    border: 1px solid rgba(255, 32, 32, 0.45) !important;
+    border-radius: 0 !important;
+}
+
+/* IMPERIALER HOVER-EFFEKT */
+
+.dashboard [data-cy="dashboardTile"]:hover {
+    border-color: #ff2020 !important;
+}
+
+.dashboard [data-cy="dashboardTile"]:hover [class*="styles_outerContainer__"] {
+    box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.35) !important;
+}
+
+/* 16 – IMPERIALE LED-KACHELRAHMEN */
+
+.dashboard [data-cy="dashboardTile"] {
+    position: relative;
+}
+
+.dashboard [data-cy="dashboardTile"]::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 10;
+    pointer-events: none;
+
+    background:
+        linear-gradient(#ff2020, #ff2020) top left / 65px 2px,
+        linear-gradient(#ff2020, #ff2020) top left / 2px 30px,
+        linear-gradient(#ff2020, #ff2020) bottom right / 65px 2px,
+        linear-gradient(#ff2020, #ff2020) bottom right / 2px 30px;
+
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 4px #ff0000);
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+}
+
+.dashboard [data-cy="dashboardTile"]:hover::after {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px #ff0000);
+}
+
+/* 17 – IMPERIALER RANKED-RAHMEN */
+
+.dashboard [class*="styles_rankedBannerWrapper__"] {
+    position: relative;
+    border: 2px solid #52565c !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.15);
+}
+
+.dashboard [class*="styles_rankedBannerWrapper__"]::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 10;
+    pointer-events: none;
+
+    background:
+        linear-gradient(#ff2020, #ff2020) top center / 100px 3px,
+        linear-gradient(#ff2020, #ff2020) bottom center / 100px 3px,
+        linear-gradient(#ff2020, #ff2020) top left / 35px 2px,
+        linear-gradient(#ff2020, #ff2020) bottom right / 35px 2px;
+
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 5px #ff0000);
+}
+
+/* 18 – IMPERIALE SCHNELLZUGRIFF-KACHELN */
+
+.dashboard [class*="styles_secondaryTile__"] {
+    position: relative;
+    background: linear-gradient(145deg, #24262b, #08090b) !important;
+    border: 2px solid #52565c !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 12px rgba(255, 0, 0, 0.1);
+}
+
+/* INNERER KACHELHINTERGRUND */
+
+.dashboard [class*="styles_secondaryButton__"],
+.dashboard [class*="styles_secondaryButtonContent__"] {
+    background: transparent !important;
+    color: #f0f0f0 !important;
+}
+
+.dashboard [class*="styles_secondaryButtonContent__"] * {
+    color: #f0f0f0 !important;
+}
+
+/* ROTE SYMBOLE */
+
+.dashboard [class*="styles_secondaryTile__"] i,
+.dashboard [class*="styles_secondaryTile__"] svg {
+    color: var(--imperial-neon) !important;
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.6));
+}
+
+/* EINHEITLICHE LED-ECKEN */
+
+.dashboard [class*="styles_secondaryTile__"]::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 10;
+    pointer-events: none;
+    background:
+        linear-gradient(#ff2020, #ff2020) top left / 35px 2px,
+        linear-gradient(#ff2020, #ff2020) top left / 2px 18px,
+        linear-gradient(#ff2020, #ff2020) bottom right / 35px 2px,
+        linear-gradient(#ff2020, #ff2020) bottom right / 2px 18px;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 4px #ff0000);
+}
+
+/* HOVER-EFFEKT */
+
+.dashboard [class*="styles_secondaryTile__"]:hover {
+    border-color: #ff2020 !important;
+    box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.2) !important;
+}
+
+/* 19 – SCHNELLZUGRIFF SYMBOLKORREKTUR */
+
+.dashboard [class*="styles_secondaryTile__"] svg {
+    filter: brightness(0)
+            saturate(100%)
+            invert(22%)
+            sepia(100%)
+            saturate(7000%)
+            hue-rotate(355deg)
+            drop-shadow(0 0 4px rgba(255, 0, 0, 0.6)) !important;
+}
+
+/* 20 – IMPERIALE NEWS-KACHELN */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_card__"] {
+    background: linear-gradient(145deg, #24262b, #08090b) !important;
+    border: 1px solid #52565c !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.15);
+}
+
+/* NEWS-TEXTE */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_content__"],
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_content__"] * {
+    color: #f0f0f0 !important;
+}
+
+/* NEWS-BILDER */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_image__"] {
+    border: 1px solid #747b84 !important;
+    border-radius: 4px !important;
+}
+
+/* NEWS-BUTTONS */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_card__"] button {
+    background: linear-gradient(180deg, #24262b, #08090b) !important;
+    border: 1px solid #8b0000 !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+}
+
+/* NEWS-BUTTONS HOVER */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_card__"] button:hover {
+    background: #450000 !important;
+    border-color: #ff2020 !important;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+/* NEWS-KACHELN HOVER */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_card__"]:hover {
+    border-color: #c40000 !important;
+}
+
+/* 21 – IMPERIALE NEWS-ABZEICHEN */
+
+.dashboard [class*="styles_latestFeatures__"] [class*="styles_sBadge__"][class*="styles_orange__"] {
+    background: linear-gradient(135deg, #ff2020, #8b0000) !important;
+    color: #ffffff !important;
+    border: 1px solid #ff3030 !important;
+    box-shadow: 0 0 7px rgba(255, 0, 0, 0.4);
+}
+
+/* 22 – IMPERIALE ABSCHNITTSÜBERSCHRIFTEN */
+
+.dashboard [class*="styles_separator__"] {
+    color: var(--imperial-text) !important;
+}
+
+.dashboard [class*="styles_separator__"] > span:not([aria-hidden="true"]) {
+    color: var(--imperial-text) !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+}
+
+/* ROTE TRENNLINIEN */
+
+.dashboard [class*="styles_separator__"] [class*="styles_side__"] {
+    background: transparent !important;
+    border-color: #c40000 !important;
+}
+
+.dashboard [class*="styles_separator__"] [class*="styles_side__"]::before,
+.dashboard [class*="styles_separator__"] [class*="styles_side__"]::after {
+    background: #c40000 !important;
+    border-color: #c40000 !important;
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
+}
+
+/* ROTE TRENNLINIEN */
+
+.dashboard [class*="styles_separator__"] [class*="styles_line__"] {
+    background: linear-gradient(90deg, #450000, #ff2020, #450000) !important;
+    height: 1px !important;
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.6) !important;
+}
+
+/* 23 – ALLE ANZEIGEN */
+
+.dashboard a[class*="styles_viewAll__"] {
+    color: var(--imperial-neon) !important;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+.dashboard a[class*="styles_viewAll__"]:hover {
+    color: #ff5555 !important;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+}
+
+/* 24 – NEWS NAVIGATIONSPFEILE */
+
+.dashboard [class*="styles_latestFeatures__"] header [class*="styles_actions__"] button:not(:disabled):not([aria-disabled="true"]) svg path {
+    stroke: var(--imperial-neon) !important;
+}
+
+/* ROTER LEUCHTEFFEKT */
+
+.dashboard [class*="styles_latestFeatures__"] header [class*="styles_actions__"] button:not(:disabled):not([aria-disabled="true"]) svg {
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.6));
+}
+
+/* DEAKTIVIERTE PFEILE */
+
+.dashboard [class*="styles_latestFeatures__"] header button:disabled svg path,
+.dashboard [class*="styles_latestFeatures__"] header button[aria-disabled="true"] svg path {
+    stroke: #555555 !important;
+}
+
+/* HOVER-EFFEKT */
+
+.dashboard [class*="styles_latestFeatures__"] header [class*="styles_actions__"] button:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: rgba(255, 0, 0, 0.15) !important;
+}
+
+/* 25 – ZURÜCK NACH OBEN */
+
+button[class*="styles_returnToTop__"] {
+    background: linear-gradient(180deg, #a60000, #400000) !important;
+    border: 1px solid #ff2020 !important;
+    border-radius: 4px !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4) !important;
+}
+
+button[class*="styles_returnToTop__"] span {
+    color: #ffffff !important;
+}
+
+/* HOVER-EFFEKT */
+
+button[class*="styles_returnToTop__"]:hover {
+    background: linear-gradient(180deg, #e00000, #750000) !important;
+    box-shadow: 0 0 16px rgba(255, 0, 0, 0.7) !important;
+}
+
+/* 26 – IMPERIALE COMMUNITY-KACHELN */
+
+.dashboard [class*="styles_socials__"] [class*="styles_card__"] {
+    background: linear-gradient(145deg, #24262b, #08090b) !important;
+    border: 1px solid #52565c !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 12px rgba(255, 0, 0, 0.1);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* COMMUNITY TITEL */
+
+.dashboard [class*="styles_socials__"] [class*="styles_title__"] {
+    color: #f0f0f0 !important;
+    font-weight: 600 !important;
+}
+
+/* COMMUNITY BESCHREIBUNGEN */
+
+.dashboard [class*="styles_socials__"] [class*="styles_subtitle__"] {
+    color: #bcbcbc !important;
+}
+
+/* HOVER-EFFEKT */
+
+.dashboard [class*="styles_socials__"] [class*="styles_card__"]:hover {
+    border-color: #ff2020 !important;
+    box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.2),
+                0 0 8px rgba(255, 0, 0, 0.4) !important;
+}
+
+/* 27 – GODARTSPRO LOGO */
+
+.dashboard [class*="styles_socials__"] a[href*="godartspro"] svg {
+    filter: brightness(0)
+            invert(85%)
+            drop-shadow(0 0 3px rgba(255, 255, 255, 0.25)) !important;
+}
+
+/* 28 – IMPERIALE FUSSZEILE */
+
+.dashboard [class*="styles_footerContainer__"] {
+    color: #bcbcbc !important;
+}
+
+/* FEEDBACK-TEXT */
+
+.dashboard [class*="styles_feedback__"] [class*="styles_text__"] {
+    color: #bcbcbc !important;
+}
+
+/* KONTAKTLINK */
+
+.dashboard [class*="styles_feedback__"] button {
+    color: var(--imperial-neon) !important;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+.dashboard [class*="styles_feedback__"] button:hover {
+    color: #ff5555 !important;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+}
+
+/* COPYRIGHT UND VERSIONSNUMMER */
+
+.dashboard [class*="styles_footerContainer__"] [class*="styles_footer__"],
+.dashboard [class*="styles_footerContainer__"] [class*="styles_footer__"] * {
+    color: #a0a0a0 !important;
+}
+
+/* 29 – IMPERIALE UPDATE-SPALTE */
+
+.dashboard aside[class*="styles_latestFeatures__"] {
+    background: linear-gradient(160deg, #15171b, #08090b) !important;
+    border-left: 1px solid #c40000 !important;
+    box-shadow: -3px 0 10px rgba(255, 0, 0, 0.15);
+}
+
+/* UEBERSCHRIFT NEUESTE UPDATES */
+
+#latest-features-aside {
+    color: var(--imperial-text) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+}
 
 
-/* =========================================
-   03 – HEADER
-   ========================================= */
 
-
-/* =========================================
-   04 – DASHBOARD
-   ========================================= */
-
-
-/* =========================================
-   05 – BUTTONS
-   ========================================= */
